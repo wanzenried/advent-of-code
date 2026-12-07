@@ -1,0 +1,5 @@
+# Compiled outputs
+build
+
+# Problem input files
+*.txt
