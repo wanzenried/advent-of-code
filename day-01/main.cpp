@@ -5,7 +5,7 @@
 #include <array>
 #include <cstdlib>
 
-std::filesystem::path input = "/home/jacob/Documents/aoc-2026/day-01/big_input.txt";
+std::filesystem::path input;
 
 struct identifier
 {
@@ -14,9 +14,9 @@ struct identifier
 };
 
 
-std::vector<int> getRawNumbers()
+std::vector<int> getRawNumbers(std::filesystem::path inFile)
 {
-    std::fstream file(input, std::ios::in);
+    std::fstream file(inFile, std::ios::in);
 
     std::vector<int> numbers;
 
@@ -84,9 +84,24 @@ void bubbleInsertSmaller(identifier insert, std::vector<identifier> *smallest)
 }
 
 
-int main (void)
+int main(int argc, char* argv[])
 {
-    std::vector<int> numbers = getRawNumbers();
+    if (argc == 2)
+    {
+        input = argv[1];
+        if (!std::filesystem::is_regular_file(input))
+        {
+            std::cerr << "Input must be a file\n";
+            return 1;
+        }
+    }
+    else
+    {
+        std::cerr << "You must supply 1 argument\n";
+        return 1;
+    }
+
+    std::vector<int> numbers = getRawNumbers(input);
 
     std::array<int, 1000> count{};
 
