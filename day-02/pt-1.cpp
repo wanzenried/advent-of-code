@@ -41,7 +41,7 @@ int main(int argc, char* argv[])
     int sum = 0;
     char current = 'r';
 
-    std::fstream file(argv[1], std::ios::in);
+    std::fstream file(input, std::ios::in);
     
     char goal;
     while(file.read(&goal, 1))
